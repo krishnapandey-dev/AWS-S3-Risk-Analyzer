@@ -57,3 +57,27 @@ def load_and_process(file) -> pd.DataFrame:
     df["Risk_Level"]      = df["Risk_Score"].apply(classify)
     df["Recommendation"]  = df.apply(recommend, axis=1)
     return df
+
+
+def level_badge(level: str) -> str:
+    color = RISK_COLORS.get(level, "#999")
+    return f'<span style="background:{color};color:#fff;padding:2px 10px;border-radius:4px;font-weight:600">{level}</span>'
+
+
+def metric_card(label: str, value, delta=None, color="#fff"):
+    delta_html = f"<p style='margin:0;font-size:0.8rem;color:#aaa'>{delta}</p>" if delta else ""
+    st.markdown(
+        f"""
+        <div style="background:{color};border-radius:10px;padding:16px 20px;text-align:center;
+                    box-shadow:0 2px 8px rgba(0,0,0,0.15)">
+            <p style="margin:0;font-size:0.85rem;color:#555;font-weight:600;text-transform:uppercase;
+                      letter-spacing:0.05em">{label}</p>
+            <p style="margin:4px 0 0;font-size:2rem;font-weight:700;color:#111">{value}</p>
+            {delta_html}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+def style_risk(val):
+    return f"background-color:{RISK_COLORS.get(val,'#fff')}22;color:{RISK_COLORS.get(val,'#333')};font-weight:600"
