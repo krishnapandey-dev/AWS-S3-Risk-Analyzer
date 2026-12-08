@@ -1,0 +1,25 @@
+
+# Local-only files
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+target/
+dist/
+build/
+out/
+.next/
+.idea/
+.vscode/
+.DS_Store
